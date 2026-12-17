@@ -1,0 +1,23 @@
+{
+  "name": "lokala-coffee",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "lokala coffee \u2014 website konsep coffee shop dummy, brand plesetan dengan style biru-emas.",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check"
+  },
+  "dependencies": {
+    "astro": "^5.16.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.4",
+    "typescript": "^5.7.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
