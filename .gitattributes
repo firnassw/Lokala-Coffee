@@ -1,0 +1,5 @@
+# GitHub Linguist: statistik bahasa dari source, bukan aset/lockfile.
+*.astro linguist-language=Astro
+public/images/** linguist-vendored=true
+public/favicon.svg linguist-vendored=true
+package-lock.json linguist-generated=true
