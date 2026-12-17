@@ -3,6 +3,8 @@
 *.css linguist-detectable=true
 *.ts linguist-detectable=true
 *.js linguist-detectable=true
+*.mjs linguist-detectable=true
+*.html linguist-detectable=false
 *.svg linguist-vendored=true linguist-detectable=false
 public/** linguist-vendored=true linguist-detectable=false
 package-lock.json linguist-generated=true linguist-detectable=false
