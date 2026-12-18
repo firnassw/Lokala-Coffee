@@ -1,5 +1,121 @@
 ---
-// SignatureShop — bagian halaman lokala coffee.
+import { drinks, formatRupiah } from "../data/drinks";
+
+const initialDrink = drinks[0];
+const beanSteps = [1, 2, 3, 4, 5];
 ---
-<section class="drink-shop" id="menu" data-drink-shop style="--drink:#0096D6" aria-label="Menu andalan lokala coffee"> <div class="drink-sticky"> <div class="drink-stage"> <div class="drink-visual" aria-hidden="true"> <div class="drink-oval"></div> <div class="drink-scene active" data-scene="kopi-susu"><img class="drink-photo" src="/images/drinks/kopi-susu-kala.svg" alt="" width="1408" height="1760" loading="eager" decoding="async"><span class="price-badge" aria-hidden="true">22K</span></div><div class="drink-scene" data-scene="aren-cloud"><img class="drink-photo" src="/images/drinks/signature-macchiato.svg" alt="" width="1408" height="1760" loading="eager" decoding="async"><span class="price-badge" aria-hidden="true">20K</span></div><div class="drink-scene" data-scene="strawberry-matcha"><img class="drink-photo" src="/images/drinks/red-velvet.svg" alt="" width="1408" height="1760" loading="eager" decoding="async"><span class="price-badge" aria-hidden="true">20K</span></div> </div> <div class="drink-details"> <p class="eyebrow" data-drink-kicker>MENU ANDALAN NO. 1</p> <h2 class="display drink-name" data-drink-name>KOPI SUSU KALA</h2> <p class="drink-line" data-drink-line>Lebih bold, lebih creamy — buat merayakan momen kecil.</p> <div class="drink-rows"> <p class="drink-taste" data-drink-taste>Bold · Creamy · Gula Aren</p> <div class="drink-row"> <span>INTENSITAS</span> <span class="intensity-beans" data-intensity aria-label="Intensitas 3 dari 5"> <svg viewBox="0 0 24 24" class="on" aria-hidden="true"> <path d="M12 2c4.5 0 7 4.5 7 10s-2.5 10-7 10-7-4.5-7-10 2.5-10 7-10Z"></path> <path d="M12.5 3C9 7 15 10 11.5 14c-2.4 2.8.5 5 .5 7" fill="none"></path> </svg><svg viewBox="0 0 24 24" class="on" aria-hidden="true"> <path d="M12 2c4.5 0 7 4.5 7 10s-2.5 10-7 10-7-4.5-7-10 2.5-10 7-10Z"></path> <path d="M12.5 3C9 7 15 10 11.5 14c-2.4 2.8.5 5 .5 7" fill="none"></path> </svg><svg viewBox="0 0 24 24" class="on" aria-hidden="true"> <path d="M12 2c4.5 0 7 4.5 7 10s-2.5 10-7 10-7-4.5-7-10 2.5-10 7-10Z"></path> <path d="M12.5 3C9 7 15 10 11.5 14c-2.4 2.8.5 5 .5 7" fill="none"></path> </svg><svg viewBox="0 0 24 24" aria-hidden="true"> <path d="M12 2c4.5 0 7 4.5 7 10s-2.5 10-7 10-7-4.5-7-10 2.5-10 7-10Z"></path> <path d="M12.5 3C9 7 15 10 11.5 14c-2.4 2.8.5 5 .5 7" fill="none"></path> </svg><svg viewBox="0 0 24 24" aria-hidden="true"> <path d="M12 2c4.5 0 7 4.5 7 10s-2.5 10-7 10-7-4.5-7-10 2.5-10 7-10Z"></path> <path d="M12.5 3C9 7 15 10 11.5 14c-2.4 2.8.5 5 .5 7" fill="none"></path> </svg> </span> <strong data-intensity-score>3/5</strong> </div> <div class="drink-row"> <span>COCOK SAMA</span> <ul class="pairings" data-pairings> <li>Bread Series</li><li>Pastry</li><li>Nugas</li> </ul> </div> <div class="drink-row qty-row"> <label for="drink-qty">JUMLAH</label> <div class="qty"> <button type="button" data-qty-minus aria-label="Kurangi jumlah">−</button> <output id="drink-qty" data-qty>1</output> <button type="button" data-qty-plus aria-label="Tambah jumlah">+</button> </div> </div> </div> <button class="add-button" type="button" data-add>
-TAMBAH <span data-add-qty>1</span> KE KERANJANG · <span data-add-total>Rp22.000</span> </button> <p class="drink-notes" data-drink-notes>Espresso + susu premium + gula aren · teman perjalananmu</p> </div> </div> <div class="drink-switcher" role="tablist" aria-label="Pilih menu andalan"> <button type="button" role="tab" data-drink-tab="kopi-susu" aria-selected="true" class="active"> <img src="/images/drinks/kopi-susu-kala.svg" alt="" width="1408" height="1760" loading="eager" decoding="sync"><span class="card-label" aria-hidden="true">KOPI SUSU KALA</span> <span class="visually-hidden">Kopi Susu Kala</span> </button><button type="button" role="tab" data-drink-tab="aren-cloud" aria-selected="false"> <img src="/images/drinks/signature-macchiato.svg" alt="" width="1408" height="1760" loading="eager" decoding="sync"><span class="card-label" aria-hidden="true">MACCHIATO</span> <span class="visually-hidden">Signature Macchiato</span> </button><button type="button" role="tab" data-drink-tab="strawberry-matcha" aria-selected="false"> <img src="/images/drinks/red-velvet.svg" alt="" width="1408" height="1760" loading="eager" decoding="sync"><span class="card-label" aria-hidden="true">RED VELVET</span> <span class="visually-hidden">Red Velvet</span> </button> </div> </div> <div class="drink-scroll-space" aria-hidden="true"></div> </section>
+<section
+  class="drink-shop"
+  id="menu"
+  data-drink-shop
+  style={`--drink:${initialDrink.surfaceColor}`}
+  aria-label="Menu andalan lokala coffee"
+>
+  <div class="drink-sticky">
+    <div class="drink-stage">
+      <div class="drink-visual" aria-hidden="true">
+        {
+          drinks.map((drink, index) => (
+            <div class={`drink-scene${index === 0 ? " active" : ""}`} data-scene={drink.id}>
+              <img
+                class="drink-photo"
+                src={drink.image}
+                alt=""
+                width="1000"
+                height="1250"
+                loading="eager"
+                decoding="async"
+              />
+              <span class="price-badge" aria-hidden="true">{drink.priceLabel}</span>
+            </div>
+          ))
+        }
+      </div>
+
+      <div class="drink-details" id="drink-panel" role="tabpanel" aria-live="polite">
+        <p class="eyebrow" data-drink-kicker>{initialDrink.kicker}</p>
+        <h2 class="display drink-name" data-drink-name>{initialDrink.name}</h2>
+        <p class="drink-line" data-drink-line>{initialDrink.line}</p>
+
+        <div class="drink-rows">
+          <p class="drink-taste" data-drink-taste>{initialDrink.taste.join(" · ")}</p>
+
+          <div class="drink-row">
+            <span>INTENSITAS</span>
+            <span
+              class="intensity-beans"
+              data-intensity
+              aria-label={`Intensitas ${initialDrink.intensity} dari 5`}
+            >
+              {
+                beanSteps.map((step) => (
+                  <svg
+                    viewBox="0 0 24 24"
+                    class={step <= initialDrink.intensity ? "on" : undefined}
+                    aria-hidden="true"
+                  >
+                    <path d="M12 2c4.5 0 7 4.5 7 10s-2.5 10-7 10-7-4.5-7-10 2.5-10 7-10Z"></path>
+                    <path d="M12.5 3C9 7 15 10 11.5 14c-2.4 2.8.5 5 .5 7" fill="none"></path>
+                  </svg>
+                ))
+              }
+            </span>
+            <strong data-intensity-score>{initialDrink.intensity}/5</strong>
+          </div>
+
+          <div class="drink-row">
+            <span>COCOK SAMA</span>
+            <ul class="pairings" data-pairings>
+              {initialDrink.pairings.map((pairing) => <li>{pairing}</li>)}
+            </ul>
+          </div>
+
+          <div class="drink-row qty-row">
+            <label for="drink-qty">JUMLAH</label>
+            <div class="qty">
+              <button type="button" data-qty-minus aria-label="Kurangi jumlah">−</button>
+              <output id="drink-qty" data-qty>1</output>
+              <button type="button" data-qty-plus aria-label="Tambah jumlah">+</button>
+            </div>
+          </div>
+        </div>
+
+        <button type="button" class="customize" data-customize>Atur racikan &amp; catatan</button>
+        <button class="add-button" type="button" data-add>
+          TAMBAH <span data-add-qty>1</span> KE KERANJANG ·{" "}
+          <span data-add-total>{formatRupiah(initialDrink.price)}</span>
+        </button>
+
+        <p class="drink-notes" data-drink-notes>{initialDrink.notes} · menemani harimu</p>
+      </div>
+    </div>
+
+    <div class="drink-switcher" role="tablist" aria-label="Pilih menu andalan">
+      {
+        drinks.map((drink, index) => (
+          <button
+            type="button"
+            role="tab"
+            data-drink-tab={drink.id}
+            aria-controls="drink-panel"
+            aria-selected={index === 0 ? "true" : "false"}
+            class={index === 0 ? "active" : undefined}
+          >
+            <img
+              src={drink.image}
+              alt=""
+              width="1000"
+              height="1250"
+              loading="eager"
+              decoding="sync"
+            />
+            <span class="card-label" aria-hidden="true">{drink.shortLabel}</span>
+            <span class="visually-hidden">{drink.name}</span>
+          </button>
+        ))
+      }
+    </div>
+  </div>
+
+  <div class="drink-scroll-space" aria-hidden="true"></div>
+</section>

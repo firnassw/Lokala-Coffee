@@ -1,6 +1,71 @@
 ---
-// Header + menu overlay.
+import { drinks } from "../data/drinks";
+import { navLinks } from "../data/menu";
 ---
-<header class="topbar" data-topbar> <a class="logo" href="#home" aria-label="lokala coffee — beranda"><img class="logo-mark" src="/images/brand/logo-mark.svg" alt="" width="120" height="120"><span>lokal<span class="logo-dot">a</span></span><small>coffee</small></a> <div class="topbar-actions"> <button class="bag-button" type="button" data-bag-open aria-haspopup="dialog"> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8Z"></path><path d="M9 8V6a3 3 0 0 1 6 0v2"></path></svg>
-KERANJANG&nbsp;(<span data-bag-count>0</span>)
-</button> <button class="burger" type="button" data-menu-toggle aria-label="Buka menu" aria-expanded="false" aria-controls="site-menu"> <span></span><span></span><span></span> </button> </div> </header> <div class="site-menu" id="site-menu" data-menu hidden> <nav aria-label="Menu situs"> <a href="#menu" data-menu-link style="--i:0"> <span>Menu</span> <img src="/images/drinks/kopi-susu-kala.svg" alt="" width="1408" height="1760" loading="lazy" decoding="async"> </a><a href="#menu" data-menu-link style="--i:1"> <span>Menu andalan</span> <img src="/images/drinks/signature-macchiato.svg" alt="" width="1408" height="1760" loading="lazy" decoding="async"> </a><a href="#club" data-menu-link style="--i:2"> <span>Teman lokala</span> <img src="/images/hero/cup-trio.svg" alt="" width="2288" height="1088" loading="lazy" decoding="async"> </a><a href="#cerita" data-menu-link style="--i:3"> <span>Cerita kami</span> <img src="/images/drinks/red-velvet.svg" alt="" width="1408" height="1760" loading="lazy" decoding="async"> </a> <a href="#club" data-menu-link style="--i:4"><span>Kontak</span></a> </nav> <div class="menu-cups" aria-hidden="true"> <img src="/images/drinks/kopi-susu-kala.svg" alt="" width="1408" height="1760" loading="lazy"> <img src="/images/drinks/signature-macchiato.svg" alt="" width="1408" height="1760" loading="lazy"> <img src="/images/drinks/red-velvet.svg" alt="" width="1408" height="1760" loading="lazy"> </div> <p class="menu-tagline">Ada cerita di setiap perjalanan.</p> </div>
+<header class="topbar" data-topbar>
+  <a class="logo" href="/#home" aria-label="lokala coffee — beranda">
+    <img class="logo-mark" src="/images/brand/logo-mark.svg" alt="" width="120" height="120" />
+    <span>lokal<span class="logo-dot">a</span></span>
+    <small>coffee</small>
+  </a>
+
+  <div class="topbar-actions">
+    <button class="bag-button" type="button" data-bag-open aria-haspopup="dialog">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M6 8h12l-1 12H7L6 8Z"></path>
+        <path d="M9 8V6a3 3 0 0 1 6 0v2"></path>
+      </svg>
+      <span><span class="bag-label">KERANJANG </span>(<span data-bag-count>0</span>)</span>
+    </button>
+
+    <button
+      class="burger"
+      type="button"
+      data-menu-toggle
+      aria-label="Buka menu"
+      aria-expanded="false"
+      aria-controls="site-menu"
+    >
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+</header>
+
+<div class="site-menu" id="site-menu" data-menu hidden>
+  <nav aria-label="Menu situs">
+    {
+      navLinks.map((link, index) => (
+        <a href={link.href} data-menu-link style={`--i:${index}`}>
+          <span>{link.label}</span>
+          <img
+            src={link.image}
+            alt=""
+            width={link.width}
+            height={link.height}
+            loading="lazy"
+            decoding="async"
+          />
+        </a>
+      ))
+    }
+  </nav>
+
+  <div class="menu-cups" aria-hidden="true">
+    {
+      drinks.map((drink) => (
+        <img
+          src={drink.image}
+          alt=""
+          width="1000"
+          height="1250"
+          loading="lazy"
+          decoding="async"
+        />
+      ))
+    }
+  </div>
+
+  <p class="menu-tagline">Ada cerita di setiap perjalanan.</p>
+</div>

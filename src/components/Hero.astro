@@ -1,4 +1,69 @@
 ---
-// Hero — bagian halaman lokala coffee.
+import { drinks } from "../data/drinks";
+
+const [kopiSusu, macchiato, redVelvet] = drinks;
 ---
-<section class="hero" id="home"> <h1 class="hero-headline">menemani harimu.</h1> <div class="hero-art"> <figure class="hero-panel"> <img src="/images/drinks/kopi-susu-kala.svg" width="1408" height="1760" fetchpriority="high" decoding="async" alt="Kopi Susu Kala lokala, creamy dengan gula aren"> <figcaption class="panel-caption">Ada cerita<br>di perjalanan</figcaption> </figure> <figure class="hero-panel panel-coffee"> <img src="/images/drinks/red-velvet.svg" width="1408" height="1760" fetchpriority="high" decoding="async" alt="Red Velvet lokala, merah segar dengan susu creamy"> <figcaption class="panel-caption">Ada lokala<br>di kebahagiaan</figcaption> </figure> <figure class="hero-panel panel-matcha"> <img src="/images/drinks/signature-macchiato.svg" width="1408" height="1760" decoding="async" alt="Signature Macchiato lokala dengan foam lembut"> <figcaption class="panel-caption">Creamy di atas,<br>bold di bawah</figcaption> </figure> </div> <div class="hero-bar"> <img class="cup-trio" src="/images/hero/cup-trio.svg" width="2288" height="1088" decoding="async" alt="Lima menu andalan lokala coffee buat dibagi bareng teman"> <p class="hero-line">Kopi signature.<br>Teman di tiap hari.</p> <a class="cta" href="#menu"><span>LIHAT MENU</span><span aria-hidden="true">→</span></a> </div> </section>
+<section class="hero" id="home">
+  <h1 class="hero-headline">menemani harimu.</h1>
+
+  <div class="hero-art">
+    <figure class="hero-panel">
+      <img
+        src={kopiSusu.image}
+        width="1000"
+        height="1250"
+        fetchpriority="high"
+        decoding="async"
+        alt={kopiSusu.alt}
+      />
+      <figcaption class="panel-caption">
+        Ada cerita<br />di perjalanan
+      </figcaption>
+    </figure>
+
+    <figure class="hero-panel panel-coffee">
+      <img
+        src={redVelvet.image}
+        width="1000"
+        height="1250"
+        fetchpriority="high"
+        decoding="async"
+        alt={redVelvet.alt}
+      />
+      <figcaption class="panel-caption">
+        Ada lokala<br />di kebahagiaan
+      </figcaption>
+    </figure>
+
+    <figure class="hero-panel panel-matcha">
+      <img
+        src={macchiato.image}
+        width="1000"
+        height="1250"
+        decoding="async"
+        alt={macchiato.alt}
+      />
+      <figcaption class="panel-caption">
+        Creamy di atas,<br />bold di bawah
+      </figcaption>
+    </figure>
+  </div>
+
+  <div class="hero-bar">
+    <img
+      class="cup-trio"
+      src="/images/hero/cup-trio.svg"
+      width="1000"
+      height="475"
+      decoding="async"
+      alt="Lima menu andalan lokala coffee buat dibagi bareng teman"
+    />
+    <p class="hero-line">
+      Kopi signature.<br />Teman di tiap hari.
+    </p>
+    <a class="cta" href="#menu">
+      <span>LIHAT MENU</span>
+      <span aria-hidden="true">→</span>
+    </a>
+  </div>
+</section>

@@ -1,9 +1,24 @@
 ---
 import { site } from "../data/site";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import BagDrawer from "../components/BagDrawer.astro";
 import "../styles/global.css";
 
-interface Props { title?: string; description?: string }
-const { title = `${site.name} — ${site.tagline}`, description = site.description } = Astro.props;
+interface Props {
+  title?: string;
+  description?: string;
+  pageTheme?: "hero" | "light";
+}
+
+const {
+  title = `${site.name} — ${site.tagline}`,
+  description = site.description,
+  pageTheme = "hero",
+} = Astro.props;
+
+const canonicalUrl = new URL(Astro.url.pathname, site.url).href;
+const ogImageUrl = new URL("/images/hero/cup-trio.svg", site.url).href;
 ---
 <!doctype html>
 <html lang="id">
@@ -11,21 +26,30 @@ const { title = `${site.name} — ${site.tagline}`, description = site.descripti
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={site.name} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content="/images/hero/cup-trio.svg" />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#0077B6" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@500;600;700;800;900&family=Permanent+Marker&display=swap" rel="stylesheet" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
     <title>{title}</title>
   </head>
-  <body>
+  <body data-theme={pageTheme}>
+    <a class="skip-link" href="#main-content">Langsung ke konten</a>
+    <Header />
     <slot />
+    <Footer />
+    <BagDrawer />
     <script src="../scripts/main.ts"></script>
   </body>
 </html>

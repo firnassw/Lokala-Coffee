@@ -1,13 +1,30 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import Header from "../../components/Header.astro";
-import Footer from "../../components/Footer.astro";
 ---
-<BaseLayout title="Kebijakan Privasi — lokala coffee">
-  <Header />
-  <main style="padding:140px var(--pad) 80px;background:#fff;min-height:70vh">
-    <h1 class="display" style="font-size:clamp(40px,6vw,84px)">Kebijakan Privasi</h1>
-    <p style="max-width:65ch;margin-top:24px;line-height:1.7">Halaman ini bagian dari website konsep dummy lokala coffee. Tidak ada data pribadi yang dikumpulkan, disimpan, atau dibagikan melalui halaman ini.</p>
+<BaseLayout
+  title="Kebijakan Privasi — lokala coffee"
+  description="Kebijakan privasi untuk website konsep dummy lokala coffee."
+  pageTheme="light"
+>
+  <main id="main-content" class="legal-page">
+    <div class="legal-wrap">
+      <a class="legal-back" href="/">← Kembali ke beranda</a>
+      <p class="eyebrow">DOKUMEN KONSEP</p>
+      <h1 class="display">kebijakan privasi.</h1>
+      <div class="legal-copy">
+        <p>
+          Halaman ini adalah bagian dari website konsep dummy <strong>lokala coffee</strong> yang dibuat untuk
+          keperluan eksplorasi desain dan interaksi antarmuka.
+        </p>
+        <p>
+          Tidak ada data pribadi, alamat email, maupun informasi transaksi yang dikirim ke server atau disimpan secara
+          permanen melalui formulir buletin maupun fitur keranjang demo di situs ini.
+        </p>
+        <p>
+          Keranjang demo hanya disimpan sementara pada sesi peramban (<code>sessionStorage</code>) dan otomatis
+          hilang saat tab atau peramban ditutup.
+        </p>
+      </div>
+    </div>
   </main>
-  <Footer />
 </BaseLayout>

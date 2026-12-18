@@ -1,4 +1,132 @@
 ---
-// MenuClub — bagian halaman lokala coffee.
+import { drinks, formatRupiah } from "../data/drinks";
+import { categories, clubItems } from "../data/menu";
+
+const drinkById = new Map(drinks.map((drink) => [drink.id, drink]));
+const initialItem = clubItems[0];
+const initialDrink = drinkById.get(initialItem.drinkId) ?? drinks[0];
 ---
-<section class="menu-club" id="club" aria-label="Teman lokala Club"> <header class="menu-club-head" data-reveal> <h2 class="display">teman lokala club.</h2> <p>Sembilan menu lain buat nemenin harimu. Pilih satu.</p> <div class="item-filters" role="group" aria-label="Tampilkan menu per andalan"> <button type="button" class="filter-all active" data-filter="all" aria-pressed="true">SEMUA</button> <button type="button" data-filter="kopi-susu" aria-pressed="false"> <img src="/images/drinks/kopi-susu-kala.svg" alt="" width="1408" height="1760" loading="eager" decoding="sync"><span class="card-label" aria-hidden="true">KOPI SUSU KALA</span> <span class="visually-hidden">Kopi Susu Kala</span> </button><button type="button" data-filter="aren-cloud" aria-pressed="false"> <img src="/images/drinks/signature-macchiato.svg" alt="" width="1408" height="1760" loading="eager" decoding="sync"><span class="card-label" aria-hidden="true">MACCHIATO</span> <span class="visually-hidden">Signature Macchiato</span> </button><button type="button" data-filter="strawberry-matcha" aria-pressed="false"> <img src="/images/drinks/red-velvet.svg" alt="" width="1408" height="1760" loading="eager" decoding="sync"><span class="card-label" aria-hidden="true">RED VELVET</span> <span class="visually-hidden">Red Velvet</span> </button> </div> </header> <div class="menu-club-body"> <aside class="item-preview" data-item-preview> <div class="preview-card"> <span class="preview-time"><strong data-preview-minutes>3</strong><small>MENIT</small></span> <img data-preview-cup src="/images/drinks/kopi-susu-kala.svg" alt="" width="1408" height="1760" loading="eager"> <span class="preview-drink" data-preview-drink>PAKAI KOPI SUSU KALA</span> <button type="button" class="preview-cook" data-preview-open>LIHAT →</button> </div> <p class="preview-caption" data-preview-caption>Buat yang kopinya harus kopi.</p> </aside> <ol class="item-list"> <li data-item-item data-drink="kopi-susu" data-index="0"> <button type="button" data-item-open="0" class="active"> <span class="item-title">AMERICANO</span> <span class="item-meta"><i class="dot dot-kopi-susu"></i>3 MENIT</span> <span class="item-cook">LIHAT →</span> </button> </li><li data-item-item data-drink="kopi-susu" data-index="1"> <button type="button" data-item-open="1"> <span class="item-title">SALTY FOAM CAFFE LATTE</span> <span class="item-meta"><i class="dot dot-kopi-susu"></i>5 MENIT</span> <span class="item-cook">LIHAT →</span> </button> </li><li data-item-item data-drink="kopi-susu" data-index="2"> <button type="button" data-item-open="2"> <span class="item-title">BREAD SERIES</span> <span class="item-meta"><i class="dot dot-kopi-susu"></i>2 MENIT</span> <span class="item-cook">LIHAT →</span> </button> </li><li data-item-item data-drink="aren-cloud" data-index="3"> <button type="button" data-item-open="3"> <span class="item-title">KOPI SUSU LOKALA</span> <span class="item-meta"><i class="dot dot-aren-cloud"></i>4 MENIT</span> <span class="item-cook">LIHAT →</span> </button> </li><li data-item-item data-drink="aren-cloud" data-index="4"> <button type="button" data-item-open="4"> <span class="item-title">CHOCO MACCHIATO</span> <span class="item-meta"><i class="dot dot-aren-cloud"></i>2 MENIT</span> <span class="item-cook">LIHAT →</span> </button> </li><li data-item-item data-drink="aren-cloud" data-index="5"> <button type="button" data-item-open="5"> <span class="item-title">MATCHA MACCHIATO</span> <span class="item-meta"><i class="dot dot-aren-cloud"></i>2 MENIT</span> <span class="item-cook">LIHAT →</span> </button> </li><li data-item-item data-drink="strawberry-matcha" data-index="6"> <button type="button" data-item-open="6"> <span class="item-title">KLEPON MACCHIATO</span> <span class="item-meta"><i class="dot dot-strawberry-matcha"></i>4 MENIT</span> <span class="item-cook">LIHAT →</span> </button> </li><li data-item-item data-drink="strawberry-matcha" data-index="7"> <button type="button" data-item-open="7"> <span class="item-title">AVOCADO KOPI SUSU</span> <span class="item-meta"><i class="dot dot-strawberry-matcha"></i>4 MENIT</span> <span class="item-cook">LIHAT →</span> </button> </li><li data-item-item data-drink="strawberry-matcha" data-index="8"> <button type="button" data-item-open="8"> <span class="item-title">WINTER MINT SERIES</span> <span class="item-meta"><i class="dot dot-strawberry-matcha"></i>5 MENIT</span> <span class="item-cook">LIHAT →</span> </button> </li> </ol> </div> <div class="item-detail" data-item-detail hidden role="dialog" aria-modal="true" aria-labelledby="item-detail-title"> <div class="item-detail-card"> <button type="button" class="detail-back" data-detail-close>← Semua menu</button> <h3 class="display" id="item-detail-title" data-detail-title></h3> <p class="detail-tagline" data-detail-tagline></p> <p class="detail-meta" data-detail-meta></p> <div class="detail-grid"> <section> <h4>Isinya</h4> <ul data-detail-ingredients></ul> </section> <section> <h4>Cara nikmatin</h4> <ol data-detail-steps></ol> </section> </div>
+<section class="menu-club" id="club" aria-label="Teman lokala Club">
+  <header class="menu-club-head" data-reveal>
+    <h2 class="display">teman lokala club.</h2>
+    <p>Pilih nama menu untuk atur pesanan, atau tekan + untuk racikan standar.</p>
+
+    <div class="item-filters" role="group" aria-label="Tampilkan menu per kategori">
+      {categories.map((category, index) => (
+        <button type="button" data-filter={category} aria-pressed={index === 0 ? "true" : "false"}>
+          {category}
+        </button>
+      ))}
+    </div>
+  </header>
+
+  <div class="menu-club-body">
+    <aside class="item-preview" data-item-preview>
+      <div class="preview-card" style={`background:${initialDrink.surfaceColor}`}>
+        <strong class="preview-price" data-preview-price>{formatRupiah(initialItem.price)}</strong>
+        <img
+          data-preview-image
+          src={initialItem.image}
+          alt=""
+          width="1000"
+          height="1250"
+          loading="eager"
+        />
+        <span class="preview-title" data-preview-title>{initialItem.title}</span>
+        <button type="button" class="preview-cook" data-preview-open>LIHAT →</button>
+      </div>
+      <p class="preview-caption" data-preview-caption>{initialItem.caption}</p>
+    </aside>
+
+    <ol class="item-list">
+      {
+        clubItems.map((item, index) => {
+          const itemDrink = drinkById.get(item.drinkId) ?? drinks[0];
+          return (
+            <li data-item-item data-category={item.category} data-index={index}>
+              <button
+                type="button"
+                data-item-open={index}
+                class={index === 0 ? "active" : undefined}
+              >
+                <span class="item-title">{item.title}</span>
+                <span class="item-meta">
+                  <i class="dot" style={`--dot:${itemDrink.dotColor}`} aria-hidden="true"></i>
+                  {formatRupiah(item.price)}
+                </span>
+              </button>
+              <button
+                class="item-add"
+                type="button"
+                data-item-add
+                aria-label={`Tambah ${item.title} ke keranjang`}
+              >
+                <span aria-hidden="true">+</span>
+              </button>
+            </li>
+          );
+        })
+      }
+    </ol>
+  </div>
+
+  <div
+    class="item-detail"
+    data-item-detail
+    hidden
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="item-detail-title"
+  >
+    <div class="item-detail-card">
+      <button type="button" class="detail-back" data-detail-close>← Kembali</button>
+      <div class="detail-summary">
+        <img data-detail-image src={initialItem.image} alt="" width="1000" height="1250" loading="lazy" />
+        <div>
+          <h3 class="display" id="item-detail-title" data-detail-title></h3>
+          <p class="detail-tagline" data-detail-tagline></p>
+          <p class="detail-meta">
+            <span data-detail-meta></span><span data-pairing> · Cocok bareng <button type="button" data-detail-get></button></span>
+          </p>
+        </div>
+      </div>
+
+      <form class="order-options" data-options>
+        <div class="order-fields" data-drink-options>
+          <label>Suhu<select name="temperature"><option>Iced</option><option>Hot</option></select></label>
+          <label>Gula<select name="sugar"><option>Normal</option><option>Less Sugar</option><option>No Sugar</option></select></label>
+          <label>Es<select name="ice"><option>Normal</option><option>Less Ice</option><option>No Ice</option></select></label>
+        </div>
+        <fieldset data-extras>
+          <legend>Ekstra</legend>
+          <label><input type="checkbox" name="shot" /> Espresso shot +Rp5.000</label>
+          <label><input type="checkbox" name="foam" /> Extra foam +Rp4.000</label>
+        </fieldset>
+        <label>Catatan (opsional)<input name="note" maxlength="120" placeholder="Tulis permintaanmu" /></label>
+      </form>
+
+      <div class="detail-grid">
+        <section>
+          <h4>Resep standar</h4>
+          <ul data-detail-ingredients></ul>
+        </section>
+        <section>
+          <h4>Cara nikmatin</h4>
+          <ol data-detail-steps></ol>
+        </section>
+      </div>
+
+      <footer class="detail-foot">
+        <button type="button" class="cta" data-detail-add>
+          <span>Tambah ke keranjang</span>
+          <span data-custom-price></span>
+        </button>
+        <nav aria-label="Navigasi menu">
+          <button type="button" data-detail-prev aria-label="Menu sebelumnya">←</button>
+          <span data-detail-count></span>
+          <button type="button" data-detail-next aria-label="Menu berikutnya">→</button>
+        </nav>
+      </footer>
+    </div>
+  </div>
+</section>

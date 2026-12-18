@@ -1,0 +1,135 @@
+---
+const reviews = [
+  {
+    name: "Naya",
+    image: "/images/teman/naya.webp",
+    quote: "Tiap ketemu sahabatku di sini, pesanannya selalu sama. Dua Kopi Susu Kala, satu buat masing-masing. Yang beda cuma ceritanya.",
+    rating: 5,
+  },
+  {
+    name: "Rio",
+    image: "/images/teman/rio.webp",
+    quote: "Biasanya datang pagi biar kebagian meja dekat jendela. Americano sama roti panggang dulu, baru buka laptop.",
+    rating: 5,
+  },
+  {
+    name: "Salsa",
+    image: "/images/teman/salsa.webp",
+    quote: "Aku suka Matcha Macchiato yang less sugar. Pahit matchanya masih kerasa sampai esnya cair. Lain kali mau coba yang klepon!",
+    rating: 5,
+  },
+];
+---
+<section id="testimoni" aria-labelledby="reviews-title">
+  <p class="eyebrow">Contoh testimoni</p>
+  <h2 class="display" id="reviews-title">kata #Temanlokala</h2>
+  <div class="snapshots" data-reveal>
+    {reviews.map((review) => (
+      <figure>
+        <img src={review.image} width="720" height="720" alt="" loading="lazy" />
+        <figcaption>
+          {review.name}
+          <span role="img" aria-label={`${review.rating} dari 5 bintang`}>{"★".repeat(review.rating)}</span>
+        </figcaption>
+        <blockquote>“{review.quote}”</blockquote>
+      </figure>
+    ))}
+  </div>
+</section>
+
+<style>
+  section {
+    background-color: var(--blue-700);
+    background-image: radial-gradient(#ffffff24 1.5px, transparent 1.5px);
+    background-size: 18px 18px;
+    border-block: 4px solid var(--ink);
+    text-align: center;
+    padding: clamp(52px, 6vw, 96px) var(--pad) clamp(72px, 8vw, 124px);
+    scroll-margin-top: calc(var(--header-h) + 20px);
+  }
+
+  h2 {
+    color: white;
+    margin: 18px 0 clamp(48px, 5vw, 80px);
+    font-size: clamp(32px, 6vw, 88px);
+  }
+
+  .snapshots {
+    max-width: 1300px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(22px, 3vw, 50px);
+  }
+
+  figure {
+    position: relative;
+    background: var(--cream);
+    border: 3px solid var(--ink);
+    border-radius: 12px;
+    padding: clamp(12px, 1.5vw, 22px);
+    box-shadow: 6px 8px var(--ink);
+    text-align: left;
+    transform: rotate(-2deg);
+  }
+
+  figure:nth-child(2) {
+    transform: translateY(12px) rotate(1.5deg);
+  }
+
+  figure:nth-child(3) {
+    transform: rotate(-1deg);
+  }
+
+  figure::before {
+    content: "";
+    position: absolute;
+    width: 32%;
+    height: 30px;
+    top: -15px;
+    left: 34%;
+    transform: rotate(5deg);
+    background: #f6d9a8eb;
+  }
+
+  figure:nth-child(2)::before {
+    transform: rotate(-6deg);
+  }
+
+  img {
+    width: 100%;
+    aspect-ratio: 1.25;
+    object-fit: cover;
+    object-position: center 35%;
+    border-radius: 6px;
+  }
+
+  figcaption {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 800;
+    font-size: clamp(22px, 2vw, 30px);
+    margin: 16px 0 8px;
+  }
+
+  figcaption span {
+    color: var(--gold);
+    font-size: 0.8em;
+    -webkit-text-stroke: 1px var(--ink);
+  }
+
+  blockquote {
+    font-size: clamp(16px, 1.45vw, 21px);
+    line-height: 1.45;
+    padding-bottom: 8px;
+  }
+
+  @media (max-width: 760px) {
+    .snapshots {
+      grid-template-columns: 1fr;
+      max-width: min(94%, 410px);
+      gap: 52px;
+    }
+  }
+</style>
