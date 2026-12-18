@@ -67,3 +67,278 @@ const [kopiSusu, macchiato, redVelvet] = drinks;
     </a>
   </div>
 </section>
+
+<style is:global>
+  /* ===== Hero ===== */
+
+  .hero {
+    background:
+      radial-gradient(circle at 12% 18%, rgba(255, 255, 255, 0.55) 0 4px, transparent 5px),
+      radial-gradient(circle at 86% 12%, rgba(255, 255, 255, 0.5) 0 3px, transparent 4px),
+      radial-gradient(circle at 70% 30%, rgba(232, 163, 61, 0.8) 0 4px, transparent 5px),
+      radial-gradient(circle at 28% 42%, rgba(255, 255, 255, 0.45) 0 3px, transparent 4px),
+      linear-gradient(160deg, #00a6e8, var(--blue-700) 72%);
+    padding: calc(var(--header-h) + 8px) clamp(10px, 2.2vw, 34px) 0;
+    position: relative;
+  }
+
+  .hero-headline {
+    font-family: var(--font);
+    font-weight: 800;
+    text-transform: lowercase;
+    font-size: clamp(50px, 10vw, 176px);
+    line-height: 0.94;
+    letter-spacing: -0.03em;
+    white-space: nowrap;
+    text-align: center;
+    color: var(--white);
+    margin: 4px 0 20px;
+  }
+
+  .hero-art {
+    --slant: clamp(20px, 4.6vw, 78px);
+    --gutter: clamp(6px, 0.8vw, 12px);
+    --inkline: 3px;
+    display: flex;
+    background: var(--white);
+    padding: clamp(6px, 0.8vw, 12px);
+    outline: 3px solid var(--ink);
+    box-shadow: 0 10px 0 rgba(7, 48, 74, 0.18);
+  }
+
+  .hero-panel {
+    position: relative;
+    margin: 0;
+    overflow: hidden;
+    flex: 1 1 0;
+    min-width: 0;
+    background: var(--ink);
+  }
+
+  .hero-panel + .hero-panel {
+    margin-left: calc(-1 * var(--slant));
+  }
+
+  .hero-panel:first-child {
+    clip-path: polygon(0 0, calc(100% - var(--slant)) 0, 100% 100%, 0 100%);
+  }
+
+  .panel-coffee {
+    flex-grow: 1.08;
+    clip-path: polygon(
+      var(--gutter) 0,
+      100% 0,
+      calc(100% - var(--slant)) 100%,
+      calc(var(--slant) + var(--gutter)) 100%
+    );
+  }
+
+  .panel-matcha {
+    clip-path: polygon(
+      calc(var(--slant) + var(--gutter)) 0,
+      100% 0,
+      100% 100%,
+      var(--gutter) 100%
+    );
+  }
+
+  .hero-panel img {
+    width: 100%;
+    height: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    object-position: center bottom;
+  }
+
+  .hero-panel:first-child img {
+    clip-path: polygon(
+      var(--inkline) var(--inkline),
+      calc(100% - var(--slant) - var(--inkline)) var(--inkline),
+      calc(100% - var(--inkline)) calc(100% - var(--inkline)),
+      var(--inkline) calc(100% - var(--inkline))
+    );
+  }
+
+  .panel-coffee img {
+    object-position: 58% bottom;
+    clip-path: polygon(
+      calc(var(--gutter) + var(--inkline)) var(--inkline),
+      calc(100% - var(--inkline)) var(--inkline),
+      calc(100% - var(--slant) - var(--inkline)) calc(100% - var(--inkline)),
+      calc(var(--slant) + var(--gutter) + var(--inkline)) calc(100% - var(--inkline))
+    );
+  }
+
+  .panel-matcha img {
+    object-position: 32% bottom;
+    clip-path: polygon(
+      calc(var(--slant) + var(--gutter) + var(--inkline)) var(--inkline),
+      calc(100% - var(--inkline)) var(--inkline),
+      calc(100% - var(--inkline)) calc(100% - var(--inkline)),
+      calc(var(--gutter) + var(--inkline)) calc(100% - var(--inkline))
+    );
+  }
+
+  .panel-caption {
+    position: absolute;
+    z-index: 2;
+    left: 7%;
+    top: 5%;
+    font-family: var(--font);
+    font-weight: 800;
+    font-size: clamp(16px, 2vw, 30px);
+    line-height: 1.08;
+    letter-spacing: -0.015em;
+    color: var(--ink);
+    background: var(--cream);
+    border: 3px solid var(--ink);
+    border-radius: 14px;
+    padding: 8px 14px;
+    box-shadow: 4px 5px 0 rgba(7, 48, 74, 0.85);
+    transform: rotate(-2deg);
+  }
+
+  .panel-coffee .panel-caption {
+    left: calc(var(--gutter) + 6%);
+  }
+
+  .panel-matcha .panel-caption {
+    left: calc(var(--slant) + var(--gutter) + 5%);
+  }
+
+  .hero-bar {
+    position: relative;
+    z-index: 3;
+    margin: clamp(-34px, -2.4vw, -14px) 2px 0;
+    background: var(--white);
+    border: 3.5px solid var(--ink);
+    border-radius: 30px 30px 24px 24px;
+    box-shadow: var(--shadow-soft);
+    display: grid;
+    grid-template-columns: clamp(240px, 26vw, 380px) 1fr auto;
+    align-items: center;
+    gap: clamp(16px, 3vw, 48px);
+    padding: 20px clamp(18px, 3.4vw, 52px) 24px;
+  }
+
+  .cup-trio {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    object-position: center 62%;
+    border: 3.5px solid var(--ink);
+    border-radius: 22px;
+    align-self: end;
+    margin-top: clamp(-140px, -10vw, -70px);
+    filter: drop-shadow(5px 7px 0 rgba(7, 48, 74, 0.2));
+    transition: transform 0.3s var(--ease);
+  }
+
+  .cup-trio:hover {
+    transform: translateY(-6px) rotate(-1deg);
+  }
+
+  .hero-line {
+    font-family: var(--font);
+    font-weight: 800;
+    font-size: clamp(26px, 3vw, 44px);
+    line-height: 1.06;
+    letter-spacing: -0.02em;
+    border-left: 4px solid var(--ink);
+    padding-left: clamp(16px, 2.5vw, 36px);
+  }
+
+  .hero::after {
+    content: "";
+    display: block;
+    height: 54px;
+    margin: 26px calc(-1 * clamp(10px, 2.2vw, 34px)) 0;
+    background: var(--white);
+    clip-path: polygon(
+      0 55%,
+      6% 38%,
+      14% 52%,
+      24% 34%,
+      34% 50%,
+      44% 36%,
+      54% 54%,
+      63% 40%,
+      72% 58%,
+      80% 42%,
+      88% 56%,
+      95% 40%,
+      100% 52%,
+      100% 100%,
+      0 100%
+    );
+  }
+
+  @media (max-width: 1100px) {
+    .hero-bar {
+      grid-template-columns: 240px 1fr;
+    }
+
+    .hero-bar .cta {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (max-width: 700px) {
+
+    .hero {
+      padding-inline: 10px;
+    }
+
+    .hero-headline {
+      white-space: normal;
+      font-size: 15vw;
+      margin-bottom: 14px;
+    }
+
+    .hero-art {
+      --inkline: 2px;
+    }
+
+    .hero-panel img {
+      aspect-ratio: 2 / 3;
+    }
+
+    .panel-caption {
+      font-size: 11.5px;
+      line-height: 1.18;
+      padding: 5px 7px;
+      border-width: 2px;
+      border-radius: 9px;
+      max-width: 88%;
+      left: 6%;
+      top: 4%;
+    }
+
+    .panel-coffee .panel-caption,
+    .panel-matcha .panel-caption {
+      max-width: calc(100% - var(--slant) - 12px);
+    }
+
+    .hero-bar {
+      grid-template-columns: 1fr;
+      margin-top: -16px;
+    }
+
+    .cup-trio {
+      width: min(262px, 78%);
+      margin: -56px auto 0;
+    }
+
+    .hero-line {
+      border-left: 0;
+      padding-left: 0;
+      text-align: center;
+      font-size: 30px;
+    }
+
+    .hero-bar .cta {
+      width: 100%;
+      min-width: 0;
+    }
+  }
+</style>

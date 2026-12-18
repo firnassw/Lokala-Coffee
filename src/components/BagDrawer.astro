@@ -78,3 +78,246 @@
 <button type="button" class="mobile-checkout" data-mobile-checkout hidden>
   Checkout (<span data-bag-count></span>) · <span data-bag-total></span> →
 </button>
+
+<style is:global>
+  /* ===== Bag drawer ===== */
+
+  .bag-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 75;
+    background: rgba(7, 48, 74, 0.5);
+  }
+
+  .bag-backdrop[hidden] {
+    display: none;
+  }
+
+  .bag-drawer {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 80;
+    width: min(520px, 100vw);
+    background: var(--cream);
+    color: var(--ink);
+    border-left: 4px solid var(--ink);
+    padding: 22px clamp(20px, 4vw, 40px) 36px;
+    overflow: auto;
+    animation: drawer-in 0.4s var(--ease);
+  }
+
+  .bag-drawer[hidden] {
+    display: none;
+  }
+
+  @keyframes drawer-in {
+    0% {
+      transform: translateX(105%);
+    }
+  }
+
+  .bag-head {
+    position: sticky;
+    top: -22px;
+    z-index: 1;
+    background: var(--cream);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: -22px;
+    padding-block: 22px 18px;
+  }
+
+  .bag-head .logo {
+    color: var(--ink);
+  }
+
+  .bag-close {
+    width: 44px;
+    height: 44px;
+    border: 2.5px solid var(--ink);
+    border-radius: 50%;
+    font-size: 26px;
+    line-height: 1;
+    display: grid;
+    place-content: center;
+    transition: background 0.2s;
+  }
+
+  .bag-close:hover {
+    background: var(--gold-soft);
+  }
+
+  .bag-drawer .display {
+    font-size: clamp(40px, 6vw, 62px);
+    margin: 10px 0 18px;
+  }
+
+  .bag-items,
+  .checkout-items {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 14px;
+  }
+
+  .bag-items li[hidden] {
+    display: none;
+  }
+
+  .bag-items button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  .bag-items li,
+  .checkout-items li {
+    scroll-margin-top: 90px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    border: 2.5px solid var(--ink);
+    border-radius: 14px;
+    padding: 12px 14px;
+    background: var(--white);
+  }
+
+  .bag-items img,
+  .checkout-items img {
+    width: 52px;
+    height: 64px;
+    object-fit: cover;
+    border: 2.5px solid var(--ink);
+    border-radius: 10px;
+    flex: none;
+  }
+
+  .bag-item-info {
+    flex: 1;
+    min-width: 0;
+    display: grid;
+  }
+
+  .bag-items strong,
+  .checkout-items strong {
+    font-size: 20px;
+    font-weight: 800;
+  }
+
+  .bag-items span,
+  .checkout-items span {
+    font-size: 15px;
+    opacity: 0.8;
+  }
+
+  .bag-status {
+    margin: 18px 0 6px;
+    font-size: 17px;
+    font-weight: 600;
+  }
+
+  .bag-subtitle {
+    margin-bottom: 14px;
+    font-size: 18px;
+    line-height: 1.45;
+  }
+
+  .bag-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 23px;
+    font-weight: 800;
+    border-top: 2.5px solid var(--ink);
+    padding-top: 16px;
+    margin-top: 14px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  @media (max-width: 900px) {
+
+    .bag-drawer .display {
+      font-size: clamp(34px, 8.5vw, 60px);
+    }
+  }
+
+  @media (max-width: 480px) {
+
+    .bag-items li,
+    .checkout-items li {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 8px 12px;
+      padding: 10px;
+    }
+
+    .bag-items img {
+      grid-row: span 2;
+    }
+
+    .checkout-items li > strong {
+      grid-column: 2;
+    }
+
+    .bag-total {
+      font-size: 18px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+  }
+
+  .bag-item-info,
+  .bag-subtitle {
+    overflow-wrap: anywhere;
+  }
+
+  .checkout-items li > strong {
+    font-size: 16px;
+  }
+
+  .bag-drawer {
+    width: min(520px, 100%);
+    scroll-padding-top: 88px;
+  }
+
+  .bag-toast,
+  .mobile-checkout {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    translate: -50% 0;
+    width: max-content;
+    max-width: 92%;
+    padding: 14px 22px;
+    border: 3px solid var(--ink);
+    border-radius: var(--radius-pill);
+    background: var(--ink);
+    color: white;
+    font-weight: 800;
+    text-align: center;
+    z-index: 59;
+  }
+
+  .bag-toast {
+    pointer-events: none;
+  }
+
+  .mobile-checkout {
+    display: none;
+    background: var(--gold);
+    color: var(--ink);
+    box-shadow: 0 4px var(--ink);
+  }
+
+  @media (max-width: 700px) {
+    body:not(.locked) .mobile-checkout:not([hidden]) {
+      display: block;
+    }
+
+    .bag-toast {
+      bottom: 90px;
+    }
+  }
+</style>
